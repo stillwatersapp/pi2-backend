@@ -5,6 +5,10 @@ const axios = require('axios');
 const app = express();
 app.use(express.json());
 app.use(cors());
+app.use((req, res, next) => {
+  console.log(new Date().toISOString(), req.method, req.url);
+  next();
+});
 
 const PI_API_KEY = process.env.PI_API_KEY || 'YOUR_PI_API_KEY';
 const PORT = process.env.PORT || 3000;
